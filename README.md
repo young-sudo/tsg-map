@@ -12,11 +12,13 @@ run through uv run
 ## Development Log
 
 25.11
-1. logs in utils/log.py
-2. 
-uv add requests pandas
-download.py - cbioportal fetch
+- Add logging in utils/log.py 
+- Add uv (requests, pandas)
+- Implement and test download.py - cbioportal fetch
 
+11.12
+- Create GitHub repo
 
 TODO
+- rest of the pipeline
 - set up pre-commit hooks (ruff)
