@@ -322,7 +322,7 @@ wheels = [
 ]
 
 [[package]]
-name = "tsg-variants"
+name = "tsg-maps"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
