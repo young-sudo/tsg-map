@@ -1,7 +1,7 @@
 [project]
 name = "tsg-variants"
 version = "0.1.0"
-description = "Add your description here"
+description = "TSG-Maps Project"
 readme = "README.md"
 authors = [
     { name = "young-sudo", email = "ypark@cnio.es" }
