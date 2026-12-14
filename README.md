@@ -12,7 +12,8 @@ wget -qO- https://astral.sh/uv/install.sh | sh
 
 Run scripts through `uv` with:
 ```{bash}
-uv run <script.py>
+# Run individual scripts as module
+uv run python -m tsg_maps.download
 ```
 
 ## References and Datasets
