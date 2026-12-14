@@ -1,20 +1,38 @@
 # TSG-Maps
 
-## Dependencies
+## Pre-requisites
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it installed yet.
 
-```{bash}
+```bash
 wget -qO- https://astral.sh/uv/install.sh | sh
+```
+
+## Installation
+
+```bash
+# Clone repository and submodules
+git clone --recurse-submodules https://github.com/young-sudo/tsg-map.git
+
+# Change directory
+cd tsg-map
+
+# Create virtual environment and install dependencies from uv.lock
+uv sync
+# (dev) enable pre-commit hooks
+uv run pre-commit install
 ```
 
 ## Usage
 
 Run scripts through `uv` with:
-```{bash}
+```bash
 # Run individual scripts as module
 uv run python -m tsg_maps.download
 ```
+
+> [!NOTE]
+> Full pipeline is not available yet
 
 ## References and Datasets
 - studies.txt - cBioPortal curated list of non-redundant studies (https://www.cbioportal.org/)
