@@ -34,6 +34,14 @@ uv run python -m tsg_maps.download
 > [!NOTE]
 > Full pipeline is not available yet
 
+## Configuration
+
+- `genes.txt`
+- `studies.txt`
+
+> [!NOTE]
+> For now the names of configuration files are fixed
+
 ## References and Datasets
 - studies.txt - cBioPortal curated list of non-redundant studies (https://www.cbioportal.org/)
 - cancerGeneList.tsv - source OncoKB (https://www.oncokb.org/cancer-genes), downloaded 20th Nov 2026
