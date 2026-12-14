@@ -13,42 +13,54 @@ API = "https://www.cbioportal.org/api"
 CONFIG = Path("config")
 OUT = Path("data/raw/cbioportal")
 
+
 def read_list(path):
     return [line.strip() for line in path.read_text().splitlines() if line.strip()]
+
 
 def call_api(session, method, path, **kwargs):
     response = session.request(method, f"{API}/{path}", timeout=300, **kwargs)
     response.raise_for_status()
     return response.json()
 
+
 def get_entrez_ids(session, symbols):
-    genes = call_api(session, "POST", "genes/fetch",
-                     params={"geneIdType": "HUGO_GENE_SYMBOL"}, json=symbols)
+    genes = call_api(
+        session, "POST", "genes/fetch", params={"geneIdType": "HUGO_GENE_SYMBOL"}, json=symbols
+    )
     found = {g["hugoGeneSymbol"]: g["entrezGeneId"] for g in genes}
     missing = set(symbols) - set(found)
     if missing:
         log.warning("genes not found on cBioPortal: %s", sorted(missing))
     return found
 
+
 def get_mutation_profiles(session):
     profiles = call_api(session, "GET", "molecular-profiles", params={"projection": "SUMMARY"})
-    return {p["studyId"]: p["molecularProfileId"] for p in profiles
-            if p["molecularAlterationType"] == "MUTATION_EXTENDED"
-            and p["molecularProfileId"].endswith("_mutations")}
+    return {
+        p["studyId"]: p["molecularProfileId"]
+        for p in profiles
+        if p["molecularAlterationType"] == "MUTATION_EXTENDED"
+        and p["molecularProfileId"].endswith("_mutations")
+    }
+
 
 def get_mutations(session, profile_id, entrez_ids):
     body = {"molecularProfileIds": [profile_id], "entrezGeneIds": entrez_ids}
-    data = call_api(session, "POST", "mutations/fetch",
-                    params={"projection": "DETAILED"}, json=body)
+    data = call_api(
+        session, "POST", "mutations/fetch", params={"projection": "DETAILED"}, json=body
+    )
     df = pd.DataFrame(data)
     if not df.empty:
         df["hugoGeneSymbol"] = df["gene"].str.get("hugoGeneSymbol")
         df = df.drop(columns=["gene", "uniqueSampleKey", "uniquePatientKey"])
     return df
 
+
 def get_samples(session, study_id):
     data = call_api(session, "GET", f"studies/{study_id}/samples", params={"projection": "SUMMARY"})
     return pd.DataFrame(data).drop(columns=["uniqueSampleKey", "uniquePatientKey"])
+
 
 def main():
     setup_logging()
@@ -79,10 +91,15 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     pd.concat(mutations).to_csv(OUT / "mutations.tsv", sep="\t", index=False)
     pd.concat(samples).to_csv(OUT / "samples.tsv", sep="\t", index=False)
-    log.info("wrote %d mutations and %d samples to %s",
-             sum(map(len, mutations)), sum(map(len, samples)), OUT)
+    log.info(
+        "wrote %d mutations and %d samples to %s",
+        sum(map(len, mutations)),
+        sum(map(len, samples)),
+        OUT,
+    )
     if failed:
         log.warning("%d studies failed: %s", len(failed), failed)
+
 
 if __name__ == "__main__":
     main()
