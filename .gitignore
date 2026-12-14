@@ -1,5 +1,6 @@
-# Python
+# Python and VSCode
 __pycache__/
+.vscode/
 
 # Data folders
 data/
