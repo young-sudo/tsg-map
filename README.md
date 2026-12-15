@@ -4,9 +4,9 @@
 ![uv](https://img.shields.io/badge/uv-291c2d?style=for-the-badge&logo=uv&logoColor=DE5FE9)
 
 <p align="center">
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrseY5zWRNP6-1WVnqynMzT7XqSgHHTd2g6DI3K_l94o48rKT-ymNDXPc&s=10" alt="CNIO" height="90">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrseY5zWRNP6-1WVnqynMzT7XqSgHHTd2g6DI3K_l94o48rKT-ymNDXPc&s=10" alt="CNIO" width="50%">
   &nbsp;&nbsp;&nbsp;&nbsp;
-  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzo79rryvNNZNO5w_4uejUh0-naK_E7LGyFUX7427zpRft6A0qjIPsQs_g&s=10" alt="Wellcome Sanger Institute" height="90">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzo79rryvNNZNO5w_4uejUh0-naK_E7LGyFUX7427zpRft6A0qjIPsQs_g&s=10" alt="Wellcome Sanger Institute" width="30%">
 </p>
 
 Mapping deep mutational scanning (DMS) variants of tumor suppressor genes (TSG) to cancer patient mutation.
