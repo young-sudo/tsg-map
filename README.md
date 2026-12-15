@@ -38,20 +38,30 @@ uv run pre-commit install
 
 Run scripts through `uv` with:
 ```bash
-# Run individual scripts as module
+# Run individual scripts as modules
 uv run python -m tsg_maps.download
+uv run python -m tsg_maps.to_maf
 ```
 
 > [!NOTE]
 > Full pipeline is not available yet
 
-## Configuration
+## Configuration and Data Flow
 
-- `genes.txt`
-- `studies.txt`
+Gene name and cBioPortal study name lists are read from these files in `config` directory:
+- `genes.txt` - list of genes of interest tested through DMS
+- `studies.txt` - list of curated non-redundant study list from cBioPortal
+
+cBioPortal fetch results are saved under `data/raw/cbioportal` directory in files:
+- `mutations.tsv` - somatic mutations in selected genes across selected studies
+- `samples.tsv` - all profiled samples in selected studies (used as the denominator)
+
+Mutation table is converted into MAF format and saved `data/processed/cbioportal` in:
+- `mutations.maf`
+
 
 > [!NOTE]
-> For now the names of configuration files are fixed
+> For now the names of these files are fixed
 
 ## Package Overview
 
