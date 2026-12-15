@@ -57,7 +57,7 @@ ONCOKB_API_TOKEN=<your-token-here>
 ```
 
 > [!NOTE]
-> `.env` is git-ignored, so NEVER EVER commit your token.
+> `.env` is git-ignored, but still NEVER EVER commit your token.
 
 ## Configuration and Data Flow
 
