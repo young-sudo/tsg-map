@@ -1,9 +1,7 @@
 # TSG-Maps
 
-![Python](https://img.shields.io/badge/Python-blue?style=for-the-badge&logo=python&logoColor=white)
-![uv](https://img.shields.io/badge/uv-261230?style=for-the-badge&logo=uv&logoColor=DE5FE9)
-![Bash](https://img.shields.io/badge/Bash-black?style=for-the-badge&logo=gnubash&logoColor=white)
-![Nextflow](https://img.shields.io/badge/Nextflow-green?style=for-the-badge&logo=nextflow&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3B719F?style=for-the-badge&logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-291c2d?style=for-the-badge&logo=uv&logoColor=DE5FE9)
 
 ## Pre-requisites
 
@@ -67,6 +65,15 @@ First result - share of DMS variants that are potential drivers, per gene
 - Summary table - per gene: n tested, n observed, n driver, % of tested (/all dms tested variants), % of observed (/all dms tested that were found in at least one patient in cBioPortal)
 - (optional) Annotate all DMS variants directly with `oncokb-annotator`
 
+
+> [!NOTE]
+> Only cBioPortal is supported for now. Other mutation databases are planned.
+
+DMS EDA (before the join)
+
+- Batch effects - replicate agreement, differences between `source` and `library`
+- Overlapping measurements - same variant in more than one library or source
+
 Later analyses (following the reference R pipeline)
 
 - Clinical data download - survival, sex, age, cancer type
@@ -80,6 +87,8 @@ Later analyses (following the reference R pipeline)
 ## Workflow
 
 WIP
+
+- Start with a simple Makefile, possibly move to Nextflow
 
 ## Logging
 
