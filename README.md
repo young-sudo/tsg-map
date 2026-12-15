@@ -46,6 +46,19 @@ uv run python -m tsg_maps.to_maf
 > [!NOTE]
 > Full pipeline is not available yet
 
+### API token
+
+Annotation with OncoKB requires an API token. Register at [oncokb.org](https://www.oncokb.org/account/register) and copy the token from your [account settings](https://www.oncokb.org/account/settings), then create a local `.env` file from the template (`.env.example`):
+
+```bash
+cp .env.example .env
+# then edit .env and replace the placeholder
+ONCOKB_API_TOKEN=<your-token-here>
+```
+
+> [!NOTE]
+> `.env` is git-ignored, so NEVER EVER commit your token.
+
 ## Configuration and Data Flow
 
 Gene name and cBioPortal study name lists are read from these files in `config` directory:
