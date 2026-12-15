@@ -3,6 +3,10 @@
 ![Python](https://img.shields.io/badge/Python-3B719F?style=for-the-badge&logo=python&logoColor=white)
 ![uv](https://img.shields.io/badge/uv-291c2d?style=for-the-badge&logo=uv&logoColor=DE5FE9)
 
+<p align="center">
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrseY5zWRNP6-1WVnqynMzT7XqSgHHTd2g6DI3K_l94o48rKT-ymNDXPc&s=10" alt="TSG-Maps" width="300">
+</p>
+
 ## Pre-requisites
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it installed yet.
