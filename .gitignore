@@ -12,3 +12,6 @@ CLAUDE.md
 results/
 logs/
 *.log
+
+# Environment variables
+.env
