@@ -31,7 +31,7 @@ dev = [
 line-length = 100
 target-version = "py312"
 src = ["src"]
-extend-exclude = ["oncokb-annotator", "*.ipynb"]   # submodule: not your code, and notebooks
+extend-exclude = ["oncokb-annotator", "*.ipynb"]   # submodule and notebooks
 
 [tool.ruff.lint]
 select = [
