@@ -9,6 +9,8 @@
   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzo79rryvNNZNO5w_4uejUh0-naK_E7LGyFUX7427zpRft6A0qjIPsQs_g&s=10" alt="Wellcome Sanger Institute" height="90">
 </p>
 
+Mapping deep mutational scanning (DMS) variants of tumor suppressor genes (TSG) to cancer patient mutation.
+
 ## Pre-requisites
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it installed yet.
