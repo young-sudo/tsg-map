@@ -42,7 +42,7 @@ def get_mutation_profiles(session):
         for p in profiles
         if p["molecularAlterationType"] == "MUTATION_EXTENDED"
         and p["molecularProfileId"].endswith("_mutations")
-    }
+    }  # somatic mutation profiles only
 
 
 def get_mutations(session, profile_id, entrez_ids):
