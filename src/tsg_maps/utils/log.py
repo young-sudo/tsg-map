@@ -1,10 +1,16 @@
 import logging
+from pathlib import Path
 
 
-def setup_logging(level=logging.INFO):
+def setup_logging(level=logging.INFO, logfile="logs/tsg_maps.log"):
+    Path(logfile).parent.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=level,
         format="[%(asctime)s] %(levelname)s %(module)s.%(funcName)s:%(lineno)d: %(message)s",
+        handlers=[
+            logging.StreamHandler(),  # sys.stderr by default
+            logging.FileHandler(logfile),
+        ],
     )
 
 
