@@ -5,6 +5,9 @@ __pycache__/
 # Data folders
 data/
 
+# Local agent notes
+CLAUDE.md
+
 # Results, logs
 results/
 logs/

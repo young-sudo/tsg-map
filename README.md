@@ -56,8 +56,9 @@ uv run python -m tsg_maps.download
 ## Package Overview
 
 - `download.py` - Download mutation calls from cBioPortal (TODO: extend to other databases)
-- `.py` - Convert to MAF for OncoKB annotation
+- `to_maf.py` - Convert to MAF for OncoKB annotation
 - `.py` - Wrapper for annotation with `oncokb-annotator`
+- `.py` - Process DMS data
 - `.py` - Mapping DMS variants into annotated Database mutations
 - TODO: Further processing/analyses
 
