@@ -1,5 +1,10 @@
 # TSG-Maps
 
+![Python](https://img.shields.io/badge/Python-blue?style=for-the-badge&logo=python&logoColor=white)
+![uv](https://img.shields.io/badge/uv-261230?style=for-the-badge&logo=uv&logoColor=DE5FE9)
+![Bash](https://img.shields.io/badge/Bash-black?style=for-the-badge&logo=gnubash&logoColor=white)
+![Nextflow](https://img.shields.io/badge/Nextflow-green?style=for-the-badge&logo=nextflow&logoColor=white)
+
 ## Pre-requisites
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if you don't have it installed yet.
@@ -41,6 +46,44 @@ uv run python -m tsg_maps.download
 
 > [!NOTE]
 > For now the names of configuration files are fixed
+
+## Package Overview
+
+- `download.py` - Download mutation calls from cBioPortal (TODO: extend to other databases)
+- `.py` - Convert to MAF for OncoKB annotation
+- `.py` - Wrapper for annotation with `oncokb-annotator`
+- `.py` - Mapping DMS variants into annotated Database mutations
+- TODO: Further processing/analyses
+
+## TODO
+
+First result - share of DMS variants that are potential drivers, per gene
+
+- DMS prep - QC filter (`QC_pass`), drop `wt` rows, dedupe overlapping domains/libraries
+- DMS join key - build protein change from `wt_aa` + `pos_in_uniprot` + `mut_aa` (not `mutation`, which is domain-relative)
+- Isoform check - compare DMS `wt_aa` with cBioPortal reference residue per gene
+- Patient-side cleanup - keep missense only, strip `p.` prefix
+- Variant-level driver label - Driver if any sample is Oncogenic / Likely Oncogenic
+- Summary table - per gene: n tested, n observed, n driver, % of tested (/all dms tested variants), % of observed (/all dms tested that were found in at least one patient in cBioPortal)
+- (optional) Annotate all DMS variants directly with `oncokb-annotator`
+
+Later analyses (following the reference R pipeline)
+
+- Clinical data download - survival, sex, age, cancer type
+- Gene panel coverage - correct denominators and true WT groups
+- Sample deduplication across studies
+- Counts per consortium and saturation analysis
+- ROC - do DMS scores separate drivers from non-drivers
+- Binning DMS scores into classes
+- Survival - Cox per cancer type, KM/forest plots, regression
+
+## Workflow
+
+WIP
+
+## Logging
+
+Logs are by defualt stored in a `logs/` directory relative to the current working directory.
 
 ## References and Datasets
 - studies.txt - cBioPortal curated list of non-redundant studies (https://www.cbioportal.org/)
