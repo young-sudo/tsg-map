@@ -39,12 +39,12 @@ uv run pre-commit install
 Run scripts through `uv` with:
 ```bash
 # Run individual scripts as modules
-uv run python -m tsg_maps.download
-uv run python -m tsg_maps.to_maf
+uv run python -m tsg_maps.<name_of_module>
 ```
 
 > [!NOTE]
-> Full pipeline is not available yet
+> Full pipeline is not available yet.
+> Modules are python scripts found in `src/tsg_maps`
 
 ### API token
 
@@ -58,6 +58,7 @@ ONCOKB_API_TOKEN=<your-token-here>
 
 > [!NOTE]
 > `.env` is git-ignored, but still NEVER EVER commit your token.
+> If working with Coding Agents change permissions so that `.env` file is never read.
 
 ## Configuration and Data Flow
 
@@ -74,7 +75,7 @@ Mutation table is converted into MAF format and saved `data/processed/cbioportal
 
 
 > [!NOTE]
-> For now the names of these files are fixed
+> For now the names of these files are fixed (they will be overwritten every time the program is run)
 
 ## Package Overview
 
