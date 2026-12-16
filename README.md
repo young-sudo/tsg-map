@@ -81,8 +81,8 @@ Mutation table is converted into MAF format and saved `data/processed/cbioportal
 
 - `download.py` - Download mutation calls from cBioPortal (TODO: extend to other databases)
 - `to_maf.py` - Convert to MAF for OncoKB annotation
-- `.py` - Wrapper for annotation with `oncokb-annotator`
-- `.py` - Process DMS data
+- `annotate_oncokb.py` - Wrapper for annotation with `oncokb-annotator`
+- `prep_dms.py` - Process DMS data
 - `.py` - Mapping DMS variants into annotated Database mutations
 - TODO: Further processing/analyses
 
