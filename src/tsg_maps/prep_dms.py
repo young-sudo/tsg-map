@@ -1,6 +1,7 @@
 import logging
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from tsg_maps.utils.log import setup_logging
@@ -9,15 +10,15 @@ log = logging.getLogger(__name__)
 
 IN_DMS = Path("data/09_combined_TSG_aPCA_variant_table.tsv")
 IN_MUT = Path("data/raw/cbioportal/mutations.tsv")
-OUT_VARIANTS = Path("data/processed/dms/variants.tsv")
+OUT_ROWS = Path("data/processed/dms/rows.tsv")  # one row per measurement, for library-level work
+OUT_VARIANTS = Path("data/processed/dms/variants.tsv")  # one row per variant, for mapping
 OUT_ISOFORM = Path("data/processed/dms/isoform_check.tsv")
 
 
 def filter_rows(df):
-    # filter out WT rows, missing rows and stop mutations
-    # NOTE: this might be specific for the DMS data I got
+    # filter out WT rows and missing rows
     # WT is True for both wild-type row styles ('wt' and NaN mutation)
-    keep = ~df["WT"] & ~df["missing"] & (df["mut_aa"] != "*")
+    keep = ~df["WT"] & ~df["missing"]
     return df[keep]
 
 
@@ -30,11 +31,24 @@ def add_key(df):
     # first to int because of NaN's are float
     # then back to str because we want to concatenate names with strings
     pos = df["pos_in_uniprot"].astype(int).astype(str)
-    return df.assign(variant=df["wt_aa"] + pos + df["mut_aa"])
+    # stops are kept as e.g. E276*; mut_type tells them apart from missense
+    mut_type = df["mut_aa"].eq("*").map({True: "stop", False: "missense"})
+    return df.assign(variant=df["wt_aa"] + pos + df["mut_aa"], mut_type=mut_type)
 
 
 def join_libraries(s):
     return ",".join(sorted(s.unique()))
+
+
+def inverse_variance(df, value, sigma):
+    # inverse-variance weighted mean per variant
+    # 1. each repeat weighted by 1/sigma^2, so noisier measurements count less
+    # 2. combined sigma = 1/sqrt(sum of weights)
+    w = 1 / df[sigma] ** 2
+    tmp = pd.DataFrame({"gene": df["gene"], "variant": df["variant"], "w": w, "wx": w * df[value]})
+    # min_count=1, so a variant with no scored repeat gets NaN, not 0
+    sums = tmp.groupby(["gene", "variant"])[["w", "wx"]].sum(min_count=1)
+    return sums["wx"] / sums["w"], 1 / np.sqrt(sums["w"])
 
 
 def dedupe(df):
@@ -44,9 +58,11 @@ def dedupe(df):
     groups = df.groupby(["gene", "variant"])
 
     # identical within a group (they make up the key), so take the first
-    out = groups[["wt_aa", "pos_in_uniprot", "mut_aa"]].first()
+    out = groups[["wt_aa", "pos_in_uniprot", "mut_aa", "mut_type"]].first()
     out["pos_in_uniprot"] = out["pos_in_uniprot"].astype(int)  # back to int
-    out["scaled_gr"] = groups["scaled_gr"].mean()
+    # repeats (overlapping domains in 2 libraries) combined by inverse-variance weighting
+    out["scaled_gr"], out["scaled_gr_sigma"] = inverse_variance(df, "scaled_gr", "scaled_gr_sigma")
+    out["fitness_dom"], out["sigma_dom"] = inverse_variance(df, "fitness_dom", "sigma_dom")
     out["n_rows"] = groups.size()
     out["libraries"] = groups["library"].agg(join_libraries)
 
@@ -97,10 +113,15 @@ def main():
     df = pd.read_csv(IN_DMS, sep="\t", low_memory=False)
     log.info("read %d rows from %s", len(df), IN_DMS)
 
-    df = filter_rows(df)
-    log.info("kept %d rows after dropping WT, missing and stop rows", len(df))
+    df = add_key(filter_rows(df))
+    log.info("kept %d rows after dropping WT and missing rows", len(df))
+    log.info("mut_type counts: %s", df["mut_type"].value_counts().to_dict())
 
-    variants = dedupe(add_key(df))
+    OUT_ROWS.parent.mkdir(parents=True, exist_ok=True)
+    df.to_csv(OUT_ROWS, sep="\t", index=False)
+    log.info("wrote %d rows to %s", len(df), OUT_ROWS)
+
+    variants = dedupe(df)
     n_genes = variants["gene"].nunique()
     log.info("%d unique variants in %d genes", len(variants), n_genes)
 
@@ -112,7 +133,6 @@ def main():
     log.info("isoform check covered %d of %d genes", len(iso), n_genes)
     log.warning("%d genes below 100%% match: %s", len(off), off["gene"].tolist())
 
-    OUT_VARIANTS.parent.mkdir(parents=True, exist_ok=True)
     variants.to_csv(OUT_VARIANTS, sep="\t", index=False)  # TODO: handle offset isoforms
     log.info("wrote %d rows to %s", len(variants), OUT_VARIANTS)
     iso.to_csv(OUT_ISOFORM, sep="\t", index=False)
