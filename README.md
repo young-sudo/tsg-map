@@ -9,7 +9,7 @@
   <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzo79rryvNNZNO5w_4uejUh0-naK_E7LGyFUX7427zpRft6A0qjIPsQs_g&s=10" alt="Wellcome Sanger Institute" width="30%">
 </p>
 
-Mapping deep mutational scanning (DMS) variants of tumor suppressor genes (TSG) to cancer patient mutation.
+Mapping deep mutational scanning (DMS) variants of tumor suppressor genes (TSG) to cancer patient mutations.
 
 ## Pre-requisites
 
@@ -67,7 +67,7 @@ Gene name and cBioPortal study name lists are read from these files in `config` 
 - `studies.txt` - list of curated non-redundant study list from cBioPortal
 
 cBioPortal fetch results are saved under `data/raw/cbioportal` directory in files:
-- `mutations.tsv` - somatic mutations in selected genes across selected studies
+- `mutations.tsv` - mutations in selected genes across selected studies (mostly somatic; a few germline)
 - `samples.tsv` - all profiled samples in selected studies (used as the denominator)
 
 Mutation table is converted into MAF format and saved `data/processed/cbioportal` in:
@@ -83,19 +83,16 @@ Mutation table is converted into MAF format and saved `data/processed/cbioportal
 - `to_maf.py` - Convert to MAF for OncoKB annotation
 - `annotate_oncokb.py` - Wrapper for annotation with `oncokb-annotator`
 - `prep_dms.py` - Process DMS data
-- `.py` - Mapping DMS variants into annotated Database mutations
+- `map_dms.py` - Map DMS variants onto annotated database mutations, with driver labels
+- `summarise.py` - Per-gene summary table
 - TODO: Further processing/analyses
 
 ## TODO
 
 First result - share of DMS variants that are potential drivers, per gene
 
-- DMS prep - QC filter (`QC_pass`), drop `wt` rows, dedupe overlapping domains/libraries
-- DMS join key - build protein change from `wt_aa` + `pos_in_uniprot` + `mut_aa` (not `mutation`, which is domain-relative)
-- Isoform check - compare DMS `wt_aa` with cBioPortal reference residue per gene
-- Patient-side cleanup - keep missense only, strip `p.` prefix
-- Variant-level driver label - Driver if any sample is Oncogenic / Likely Oncogenic
-- Summary table - per gene: n tested, n observed, n driver, % of tested (/all dms tested variants), % of observed (/all dms tested that were found in at least one patient in cBioPortal)
+- Re-run the summary with the flagged libraries (`B3`, `Medium_Slow`) dropped
+- Run the full 63-gene pipeline (annotation of all genes not yet completed)
 - (optional) Annotate all DMS variants directly with `oncokb-annotator`
 
 
@@ -119,13 +116,11 @@ Later analyses (following the reference R pipeline)
 
 ## Workflow
 
-WIP
-
-- Start with a simple Makefile, possibly move to Nextflow
+- Will start with a simple Makefile, possibly move to Nextflow
 
 ## Logging
 
-Logs are by defualt stored in a `logs/` directory relative to the current working directory.
+Logs are by default stored in a `logs/` directory relative to the current working directory.
 
 ## References and Datasets
 - studies.txt - cBioPortal curated list of non-redundant studies (https://www.cbioportal.org/)
