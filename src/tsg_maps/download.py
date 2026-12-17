@@ -46,6 +46,7 @@ def get_mutation_profiles(session):
 
 
 def get_mutations(session, profile_id, entrez_ids):
+    # returns mutations in a profile for given list of genes
     body = {"molecularProfileIds": [profile_id], "entrezGeneIds": entrez_ids}
     data = call_api(
         session, "POST", "mutations/fetch", params={"projection": "DETAILED"}, json=body
@@ -58,6 +59,7 @@ def get_mutations(session, profile_id, entrez_ids):
 
 
 def get_samples(session, study_id):
+    # returns every sample in a study
     data = call_api(session, "GET", f"studies/{study_id}/samples", params={"projection": "SUMMARY"})
     return pd.DataFrame(data).drop(columns=["uniqueSampleKey", "uniquePatientKey"])
 
